@@ -39,16 +39,12 @@ string valid_month(){
             month[0] = toupper(month[0]);
             for (int i = 1; i < month.length(); i++) {
                 month[i] = tolower(month[i]);
+            } if (month == prev1 || month == prev2) {
+                cout << "You have already entered this month. Please enter a different month.\n";
+            } else {
+                return month;
             }
-        
-        if (month == prev1 || month == prev2) {
-            cout << "You have already entered this month. Please enter a different month.\n";
-        }
-        else {
-            return month;
-        }
-        }
-        else {
+        } else {
             cout << "Invalid month. Please try again.\n";
         }
     }
@@ -60,8 +56,7 @@ double get_rainfall(const string& month){
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "\nInvalid input. Please enter a valid value for " << month << ": ";
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    } cin.ignore(numeric_limits<streamsize>::max(), '\n');
     return rain;
 }
     // Stuff for Question 2
@@ -72,10 +67,9 @@ double positive_numb(const string& dimension_name){
     while (!(cin >> posnum) || posnum <= 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "\nInvalid input. Input cannot be letters, contian letters, or be negative.\n";
+        cout << "\nInvalid input. Input cannot be letters, contain letters, or be negative.\n";
         cout << "Please enter a valid value for " << dimension_name << ": ";
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    } cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << endl;
     return posnum;
 }
@@ -94,34 +88,26 @@ double pi = 3.14159;
 // double length, width, volume; (reused from #2)
 // double positive_num()         (reused from #2 too)
     // Stuff for Question 5
-int speed, hours, totaltime;
+double speed, hours, totaltime;
     // Stuff for Question 6
-
+int menu_choice;
 void Question1(){
     prev1 = "";
     prev2 = "";
     cout << "Question 1\n";
     cout << "\nPlease answer when prompted to calculate the average rainfall of 3 given months.\n";
-
-
-month1 = valid_month();
-prev1 = month1;
-rain1 = get_rainfall(month1);
-
-month2 = valid_month();
-prev2 = month2;
-rain2 = get_rainfall(month2);
-
-month3 = valid_month();
-rain3 = get_rainfall(month3);
-
-// Calculate average
-average = (rain1 + rain2 + rain3) / 3.0;
-
-// Output formatted to 2 decimal places
-cout << fixed << setprecision(2);
-cout << "\nThe average rainfall for " << month1 << ", " << month2;
-cout << ", and " << month3 << " is " << average << " inches.\n";
+    month1 = valid_month();
+    prev1 = month1;
+    rain1 = get_rainfall(month1);
+    month2 = valid_month();
+    prev2 = month2;
+    rain2 = get_rainfall(month2);
+    month3 = valid_month();
+    rain3 = get_rainfall(month3);
+    average = (rain1 + rain2 + rain3) / 3.0; // Calculate average
+    cout << fixed << setprecision(2);        // Output formatted to 2 decimal places
+    cout << "\nThe average rainfall for " << month1  << ", " << month2;
+    cout << ", and " << month3 << " is "  << average << " inches.\n";
 }
 void Question2(){
     cout << "Question 2\n";
@@ -140,9 +126,8 @@ void Question3(){
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "\nInvalid input. Please enter a valid number between 1 & 10\n";
-    }
-    cout << "The number " << roman << " as a roman numeral is; " << numerals[roman] << endl;
-    cout << endl;
+    } cout << "The number " << roman << " as a roman numeral is: " << numerals[roman] << endl;
+      cout << endl;
 }
 void Question4(){
     cout << "Question 4\n";
@@ -158,13 +143,11 @@ void Question4(){
     }
     if (choice4 == 1) {
         cout << "Shape Chosen : Circle\n";
-        cout << "\nInsert the radius of the circle: ";
-        length = positive_numb("length");
+        length = positive_numb("radius");
         volume = length * length * pi;
         cout << "\n The volume of a circle with a radius of " << length << " is " << volume;
         ResetMaths();
-    }
-    else if (choice4 == 2) {
+    } else if (choice4 == 2) {
         cout << "Shape Chosen : Rectangle\n";
         cout << "\n Input the length of the rectangle: ";
         length = positive_numb("length");
@@ -174,8 +157,7 @@ void Question4(){
         cout << "\n The volume of a rectangle with a length of " << length;
         cout <<  ", and a width of "<< width << " is " << volume;
         ResetMaths();
-    }
-    else if (choice4 == 3) {
+    } else if (choice4 == 3) {
         cout << "Shape Chosen : Triangle\n";
         cout << "\n Input the length of the triangle: ";
         length = positive_numb ("length");
@@ -185,8 +167,7 @@ void Question4(){
         cout << "\n The volume of a triangle with a length of " << length;
         cout <<  ", and a width of "<< width << " is " << volume;
         ResetMaths();
-    }
-    else if (choice4 == 4) {
+    } else if (choice4 == 4) {
     }
 }
 void Question5(){
@@ -212,12 +193,24 @@ void Question5(){
 }
 
 int main(){
-    
-    //Question1();
-    //Question2();
-    //Question3();
-    //Question4();
-    //Question5();
-
-    return 0;
+while (!(cin >> menu_choice) || menu_choice < 1 || menu_choice > 6) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter a number between 1 and 6: ";
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    if (menu_choice == 1) {
+        Question1();
+    } else if (menu_choice == 2) {
+        Question2();
+    } else if (menu_choice == 3) {
+        Question3();
+    } else if (menu_choice == 4) {
+        Question4();
+    } else if (menu_choice == 5) {
+        Question5();
+    } else if (menu_choice == 6) {
+        cout << "\nExiting program. Goodbye!\n";
+    }
+return 0;
 }
