@@ -12,10 +12,10 @@ using namespace std;
 
 // Integers / Doubles / Strings / Variables / Functions //
 
-    // Variables for Question 1
+    // Stuff for Question 1
 string month1, month2, month3, prev1, prev2;
 double rain1, rain2, rain3, average;
-bool valid_month(string month) {
+bool valid_month(string month){
     for (char &c : month) {
         c = tolower(c);
     }
@@ -24,7 +24,7 @@ bool valid_month(string month) {
             month == "july"    || month == "august"    || month == "september" || 
             month == "october" || month == "november"  || month == "december"  );
 }
-string valid_month() {
+string valid_month(){
     string month;
     while (true) {
         cout << endl;
@@ -53,7 +53,7 @@ string valid_month() {
         }
     }
 }
-double get_rainfall(const string& month) {
+double get_rainfall(const string& month){
     double rain;
     cout << "Enter rainfall (in inches) for " << month << ": ";
     while (!(cin >> rain) || rain < 0) {
@@ -64,35 +64,44 @@ double get_rainfall(const string& month) {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     return rain;
 }
-    // Functions for Questions 2
+    // Stuff for Question 2
 double length, width, height, volume;
-double positive_numb(const string& dimension_name) {
+double positive_numb(const string& dimension_name){
     cout << "Enter a positive value for " << dimension_name << ": \n";
     double posnum;
     while (!(cin >> posnum) || posnum <= 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "\nInvalid input. Please enter a valid value for " << dimension_name << ": ";
+        cout << "\nInvalid input. Input cannot be letters, contian letters, or be negative.\n";
+        cout << "Please enter a valid value for " << dimension_name << ": ";
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << endl;
     return posnum;
 }
-    // Functions for Questions 3
+void ResetMaths(){
+    length = {};
+    width  = {};
+    height = {};
+    volume = {};
+}    
+    // Stuff for Question 3
+int roman;
+string numerals[] = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "",};
+    // Stuff for Question 4
+int choice4;
+double pi = 3.14159;
+// double length, width, volume; (reused from #2)
+// double positive_num()         (reused from #2 too)
+    // Stuff for Question 5
+    // Stuff for Question 6
 
-    // Functions for Questions 4
-
-    // Functions for Questions 5
-
-    // Functions for Questions 6
-
-void Question1() {
+void Question1(){
     prev1 = "";
     prev2 = "";
     cout << "Question 1\n";
-    cout << endl;
-    cout << "Please answer when prompted to calculate the average rainfall of 3 given months.\n";
-    cout << endl;
+    cout << "\nPlease answer when prompted to calculate the average rainfall of 3 given months.\n";
+
 
 month1 = valid_month();
 prev1 = month1;
@@ -110,31 +119,91 @@ average = (rain1 + rain2 + rain3) / 3.0;
 
 // Output formatted to 2 decimal places
 cout << fixed << setprecision(2);
-cout << "\nThe average rainfall for " << month1 << ", " << month2 << ", and " << month3 << " is " << average << " inches.\n";
+cout << "\nThe average rainfall for " << month1 << ", " << month2;
+cout << ", and " << month3 << " is " << average << " inches.\n";
+main();
 }
 void Question2(){
     cout << "Question 2\n";
-    cout << endl;
-    cout << "Please input the length, width, and height, to calculate the volume of a box.\n";
+    cout << "\nPlease input the length, width, and height, to calculate the volume of a box.\n";
     length = positive_numb("length");
-    width = positive_numb("width");
+    width  = positive_numb("width") ;
     height = positive_numb("height");
     volume = length * width * height;
     cout << "The volume of the box is: " << volume << endl;
+    ResetMaths();
+    main();
 }
 void Question3(){
+    cout << "Question 3\n";
+    cout << "\nInsert a number between 1 and 10, and the output shall be in roman numerals.\n";
+    cin  >> roman;
+    while (!(cin >> roman) || roman < 1 || roman > 10) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "\nInvalid input. Please enter a valid number between 1 & 10\n";
+    }
+    cout << "The number " << roman << " as a roman numeral is; " << numerals[roman] << endl;
+    cout << endl;
+    main();
 }
 void Question4(){
+    cout << "Question 4\n";
+    cout << "\nWhich shape's area would you like to calculate?\n";
+    cout << "\n1. Circle\n";
+    cout << "2. Rectangle\n";
+    cout << "3. Triangle\n";
+    cout << "4. Return to menu\n";
+    while (!(cin >> choice4) || choice4 < 1 || choice4 > 4) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "\nInvalid input. Please enter a valid value for this question \n";
+    }
+    if (choice4 == 1) {
+        cout << "Shape Chosen : Circle\n";
+        cout << "\nInsert the radius of the circle: ";
+        positive_numb ("length");
+        volume = length * length * pi;
+        cout << "\n The volume of a circle with a radius of " << length << " is " << volume;
+        ResetMaths();
+    }
+    else if (choice4 == 2) {
+        cout << "Shape Chosen : Rectangle\n";
+        cout << "\n Input the length of the rectangle: ";
+        positive_numb ("length");
+        cout << "\n Input the width of the rectangle: " ;
+        positive_numb ("width");
+        volume = length * width;
+        cout << "\n The volume of a rectangle with a length of " << length;
+        cout <<  ", and a width of "<< width << " is " << volume;
+        ResetMaths();
+    }
+    else if (choice4 == 3) {
+        cout << "Shape Chosen : Triangle\n";
+        cout << "\n Input the length of the triangle: ";
+        positive_numb ("length");
+        cout << "\n Input the width of the triangle: " ;
+        positive_numb ("width") ;
+        volume = length * width * .5;
+        cout << "\n The volume of a triangle with a length of " << length;
+        cout <<  ", and a width of "<< width << " is " << volume;
+        ResetMaths();
+    }
+    else if (choice4 == 4) {
+        main();
+    }
+    main();
 }
 void Question5(){
+    
 }
 void Question6(){
 }
-int main() {
+int main(){
     //Question1();
-    Question2();
-    Question3();
-    Question4();
+    //Question2();
+    //Question3();
+    //Question4();
     Question5();
     Question6();
 
