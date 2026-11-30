@@ -3,8 +3,8 @@ M3HW1 - Gold
 Savio, Z
 11/23/2026 */
 
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <string>
 #include <cctype>
 #include <limits>
@@ -94,7 +94,7 @@ double pi = 3.14159;
 // double length, width, volume; (reused from #2)
 // double positive_num()         (reused from #2 too)
     // Stuff for Question 5
-int speed, hours;
+int speed, hours, totaltime;
     // Stuff for Question 6
 
 void Question1(){
@@ -136,7 +136,6 @@ void Question2(){
 void Question3(){
     cout << "Question 3\n";
     cout << "\nInsert a number between 1 and 10, and the output shall be in roman numerals.\n";
-    cin  >> roman;
     while (!(cin >> roman) || roman < 1 || roman > 10) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -160,7 +159,7 @@ void Question4(){
     if (choice4 == 1) {
         cout << "Shape Chosen : Circle\n";
         cout << "\nInsert the radius of the circle: ";
-        positive_numb ("length");
+        length = positive_numb("length");
         volume = length * length * pi;
         cout << "\n The volume of a circle with a radius of " << length << " is " << volume;
         ResetMaths();
@@ -168,9 +167,9 @@ void Question4(){
     else if (choice4 == 2) {
         cout << "Shape Chosen : Rectangle\n";
         cout << "\n Input the length of the rectangle: ";
-        positive_numb ("length");
+        length = positive_numb("length");
         cout << "\n Input the width of the rectangle: " ;
-        positive_numb ("width");
+        width  = positive_numb("width");
         volume = length * width;
         cout << "\n The volume of a rectangle with a length of " << length;
         cout <<  ", and a width of "<< width << " is " << volume;
@@ -179,9 +178,9 @@ void Question4(){
     else if (choice4 == 3) {
         cout << "Shape Chosen : Triangle\n";
         cout << "\n Input the length of the triangle: ";
-        positive_numb ("length");
+        length = positive_numb ("length");
         cout << "\n Input the width of the triangle: " ;
-        positive_numb ("width") ;
+        width  = positive_numb ("width") ;
         volume = length * width * .5;
         cout << "\n The volume of a triangle with a length of " << length;
         cout <<  ", and a width of "<< width << " is " << volume;
@@ -195,18 +194,30 @@ void Question5(){
     cout << "\nThis program will determine the distance traveled on a train\n";
     cout << " with the inputted speed and time on the train.\n";
     cout << "\nWhat is the speed of the train?  ";
-    positive_numb("speed");
-    cout << speed << "miles per hour\n";
+    speed = positive_numb("speed");
+    cout << speed << " miles per hour\n";
+    cout << "\nHow long is the train traveling?\n";
+    hours = positive_numb("hours");
+    cout << hours << " hours in transit\n";
+    cout << left << setw(10) << "Hour" 
+         << right << setw(15) << "Speed (mph)" 
+         << right << setw(18) << "Distance (mi)" << endl;
+    cout << "-------------------------------------------\n";
+    for (int i=1; i<=hours; i++){
+        totaltime = speed * i;
+        cout << left << setw(10)  << i 
+             << right << setw(15) << speed 
+             << right << setw(18) << totaltime << endl;
+    }
 }
-void Question6(){
-}
+
 int main(){
+    
     //Question1();
     //Question2();
     //Question3();
     //Question4();
-    Question5();
-    Question6();
+    //Question5();
 
     return 0;
 }
