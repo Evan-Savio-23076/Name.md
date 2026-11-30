@@ -94,6 +94,7 @@ double pi = 3.14159;
 // double length, width, volume; (reused from #2)
 // double positive_num()         (reused from #2 too)
     // Stuff for Question 5
+int speed, hours;
     // Stuff for Question 6
 
 void Question1(){
@@ -121,7 +122,6 @@ average = (rain1 + rain2 + rain3) / 3.0;
 cout << fixed << setprecision(2);
 cout << "\nThe average rainfall for " << month1 << ", " << month2;
 cout << ", and " << month3 << " is " << average << " inches.\n";
-main();
 }
 void Question2(){
     cout << "Question 2\n";
@@ -132,7 +132,6 @@ void Question2(){
     volume = length * width * height;
     cout << "The volume of the box is: " << volume << endl;
     ResetMaths();
-    main();
 }
 void Question3(){
     cout << "Question 3\n";
@@ -145,7 +144,6 @@ void Question3(){
     }
     cout << "The number " << roman << " as a roman numeral is; " << numerals[roman] << endl;
     cout << endl;
-    main();
 }
 void Question4(){
     cout << "Question 4\n";
@@ -190,12 +188,15 @@ void Question4(){
         ResetMaths();
     }
     else if (choice4 == 4) {
-        main();
     }
-    main();
 }
 void Question5(){
-    
+    cout << "Question 5\n";  //for (int i=1; i<=12; i++) 
+    cout << "\nThis program will determine the distance traveled on a train\n";
+    cout << " with the inputted speed and time on the train.\n";
+    cout << "\nWhat is the speed of the train?  ";
+    positive_numb("speed");
+    cout << speed << "miles per hour\n";
 }
 void Question6(){
 }
